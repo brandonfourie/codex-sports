@@ -90,23 +90,22 @@ final class Delegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterD
       let desired = library.reminders(Date(), allowed: allowed)
       let old = await center.pendingNotificationRequests()
       guard !Task.isCancelled else { return }
-      let ids = Set(desired.map(\.id))
-      center.removePendingNotificationRequests(
-        withIdentifiers: old.map(\.identifier).filter { $0.hasPrefix("kick.") && !ids.contains($0) }
-      )
-      for a in desired {
+      let pending = old.map { request in
+        Alert(
+          id: request.identifier,
+          when: (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate()
+            ?? .distantPast, game: request.content.userInfo["game"] as? String ?? "",
+          text: request.content.body)
+      }
+      let changes = ReminderChanges(pending: pending, desired: desired)
+      center.removePendingNotificationRequests(withIdentifiers: changes.remove)
+      for a in changes.schedule {
         if Task.isCancelled { return }
         var c = Calendar(identifier: .gregorian)
         c.timeZone = .gmt
         let dc = c.dateComponents(
           [.year, .month, .day, .hour, .minute, .second, .timeZone], from: a.when)
         let trigger = UNCalendarNotificationTrigger(dateMatching: dc, repeats: false)
-        if let prior = old.first(where: { $0.identifier == a.id }), prior.content.body == a.text,
-          (prior.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate()
-            == trigger.nextTriggerDate()
-        {
-          continue
-        }
         let content = UNMutableNotificationContent()
         content.title = "Match reminder"
         content.body = a.text
@@ -155,8 +154,15 @@ final class Delegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterD
     }
     func publish() {
       if let url = Snapshot.url {
-        let lists = (0...2).map { mode in
-          library.widget(Date(), mode: mode).prefix(p.widgetCount).map(card)
+        let lists: [[Card]] = (0...2).map { mode in
+          var list = library.widget(Date(), mode: mode).prefix(p.widgetCount).map(card)
+          if mode == 1, let tomorrow = p.calendar.date(byAdding: .day, value: 1, to: Date()) {
+            let upcoming = library.widget(tomorrow, mode: 1).filter {
+              !$0.phase.running && p.calendar.isDate($0.start, inSameDayAs: tomorrow)
+            }
+            list += upcoming.prefix(p.widgetCount).map(card)
+          }
+          return list
         }
         let snapshot = Snapshot(lists: lists, zone: p.tz.identifier, day: Date())
         if let data = try? JSONEncoder().encode(snapshot) {

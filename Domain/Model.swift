@@ -83,8 +83,11 @@ enum Catalog {
         "f.epl|English Premier League|Premier League|EPL",
         "f.psl|South African Premiership|Premier Soccer League|PSL|Betway Premiership",
         "f.cup|Nedbank Cup|Cup", "f.8|MTN 8|8 Cup", "f.lc|League Cup", "f.int|Friendlies",
-        "f.w|Friendlies Women", "f.af|Africa Cup of Nations", "f.aw|Africa Cup of Nations Women",
-        "f.q|World Cup - Qualification Africa", "f.wc|World Cup", "f.ww|World Cup Women",
+        "f.w|Friendlies Women", "f.af|Africa Cup of Nations",
+        "f.afq|Africa Cup of Nations - Qualification",
+        "f.aw|Africa Cup of Nations Women|Africa Cup of Nations - Women",
+        "f.q|World Cup - Qualification Africa", "f.wc|World Cup",
+        "f.ww|World Cup Women|World Cup - Women",
       ])
     return list
   }()
@@ -241,7 +244,7 @@ struct Library: Codable {
   var records = [String: Match]()
   var synced = [String: Date]()
   // Keep the provider record intact when a manually entered game is later confirmed.
-  // The local version stays editable and retains its saved links and alert preferences.
+  // The local version stays accessible and retains its saved links and alert preferences.
   var games: [Match] {
     let local = records.values.filter(\.manual)
     let unique = records.values.filter { m in
@@ -330,6 +333,15 @@ struct Alert: Equatable {
   let when: Date
   let game: String
   let text: String
+}
+struct ReminderChanges {
+  let remove: [String]
+  let schedule: [Alert]
+  init(pending: [Alert], desired: [Alert]) {
+    let ids = Set(desired.map(\.id))
+    remove = pending.map(\.id).filter { $0.hasPrefix("kick.") && !ids.contains($0) }
+    schedule = desired.filter { !pending.contains($0) }
+  }
 }
 extension Library {
   func reminders(_ now: Date, allowed: Bool = true) -> [Alert] {

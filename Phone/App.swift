@@ -11,6 +11,9 @@ import SwiftUI
         .onOpenURL { if let id = Match.route($0) { store.detail = id } }
         .task(id: phase) {
           if phase == .active {
+            #if FULL
+              store.publish()
+            #endif
             await store.permissions()
             await store.refresh()
             while !Task.isCancelled {
@@ -36,7 +39,8 @@ extension Color {
 }
 struct Root: View {
   @EnvironmentObject var s: Store
-  @State var setup = false, settings = false
+  @State var setup = false
+  @State var settings = false
   static let tabs = ["For You", "Recommended", "Explore", "Following"]
   let icons = ["calendar.day.timeline.left", "sparkles", "magnifyingglass", "star"]
   var body: some View {

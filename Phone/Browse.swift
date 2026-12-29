@@ -4,8 +4,11 @@ struct PickerFlow: View {
   @EnvironmentObject var s: Store
   @Environment(\.dismiss) var dismiss
   @State var sport = Sport.cricket
-  @State var selected = Set<String>(), interests = Set<String>()
-  @State var query = "", step = 0, scope: String?
+  @State var selected = Set<String>()
+  @State var interests = Set<String>()
+  @State var query = ""
+  @State var step = 0
+  @State var scope: String?
   var options: [Item] { s.items.filter { $0.sport == sport && $0.matches(query) } }
   func choose(_ id: String) { if !selected.insert(id).inserted { selected.remove(id) } }
   func scopeButton(_ id: String, _ name: String) -> some View {
@@ -164,8 +167,12 @@ struct Recommendations: View {
 }
 struct Explore: View {
   @EnvironmentObject var s: Store
-  @State var query = "", sport: Sport?, date: Date?
-  @State var live = false, calendar = false, manual = false
+  @State var query = ""
+  @State var sport: Sport?
+  @State var date: Date?
+  @State var live = false
+  @State var calendar = false
+  @State var manual = false
   func matches(_ item: Item) -> Bool {
     item.matches(query) || item.sport.id.localizedCaseInsensitiveContains(query)
   }
@@ -295,8 +302,13 @@ struct Manual: View {
   @EnvironmentObject var s: Store
   @Environment(\.dismiss) var dismiss
   @State var sport = Sport.cricket
-  @State var a = "", b = "", league = "", venue = "", error = ""
-  @State var time = Date(), tbc = false
+  @State var a = ""
+  @State var b = ""
+  @State var league = ""
+  @State var venue = ""
+  @State var error = ""
+  @State var time = Date()
+  @State var tbc = false
   func selection(_ label: String, _ id: Binding<String>, competition: Bool = false) -> some View {
     Picker(label, selection: id) {
       Text("Choose").tag("")
@@ -306,7 +318,9 @@ struct Manual: View {
       Text("New…").tag("new")
     }
   }
-  @State var newA = "", newB = "", newLeague = ""
+  @State var newA = ""
+  @State var newB = ""
+  @State var newLeague = ""
   func resolve(_ id: String, _ value: String, competition: Bool = false) -> Item? {
     if id != "new" { return s.items.first { $0.id == id && $0.sport == sport } }
     let name = value.trimmingCharacters(in: .whitespacesAndNewlines)

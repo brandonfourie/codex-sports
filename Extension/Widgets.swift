@@ -39,16 +39,21 @@ struct AgendaProvider: TimelineProvider {
     completion(Timeline(entries: entries, policy: .atEnd))
   }
 }
-struct AgendaWidget: Widget {
-  let mode: Int
-  var name: String { ["Next match", "Today", "Scores"][mode] }
-  var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "matchday.\(mode)", provider: AgendaProvider(mode: mode)) { entry in
-      AgendaView(entry: entry, name: name).containerBackground(.background, for: .widget)
-    }.configurationDisplayName(name).description("From your follows").supportedFamilies([
-      .systemSmall, .systemMedium, .systemLarge,
-    ])
-  }
+struct NextWidget: Widget {
+  var body: some WidgetConfiguration { agenda(mode: 0, name: "Next match") }
+}
+struct TodayWidget: Widget {
+  var body: some WidgetConfiguration { agenda(mode: 1, name: "Today") }
+}
+struct ScoresWidget: Widget {
+  var body: some WidgetConfiguration { agenda(mode: 2, name: "Scores") }
+}
+@MainActor private func agenda(mode: Int, name: String) -> some WidgetConfiguration {
+  StaticConfiguration(kind: "matchday.\(mode)", provider: AgendaProvider(mode: mode)) { entry in
+    AgendaView(entry: entry, name: name).containerBackground(.background, for: .widget)
+  }.configurationDisplayName(name).description("From your follows").supportedFamilies([
+    .systemSmall, .systemMedium, .systemLarge,
+  ])
 }
 struct AgendaView: View {
   @Environment(\.widgetFamily) var family
@@ -114,9 +119,9 @@ struct LiveWidget: Widget {
 }
 @main struct MatchdayWidgets: WidgetBundle {
   var body: some Widget {
-    AgendaWidget(mode: 0)
-    AgendaWidget(mode: 1)
-    AgendaWidget(mode: 2)
+    NextWidget()
+    TodayWidget()
+    ScoresWidget()
     LiveWidget()
   }
 }

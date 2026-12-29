@@ -15,7 +15,8 @@ struct Details: View {
   @EnvironmentObject var s: Store
   @Environment(\.dismiss) var dismiss
   let id: String
-  @State var calendar = false, delete = false
+  @State var calendar = false
+  @State var delete = false
   func form(_ item: Item) -> [String] {
     s.library.games.reversed().filter {
       $0.id != id && $0.phase == .final && $0.ids.contains(item.id) && !s.p.hidden($0)

@@ -119,7 +119,11 @@ struct PreferencesFile: FileDocument {
 }
 struct SettingsView: View {
   @EnvironmentObject var s: Store
-  @State var picker = false, exporting = false, importing = false, clear = false, reset = false
+  @State var picker = false
+  @State var exporting = false
+  @State var importing = false
+  @State var clear = false
+  @State var reset = false
   @State var incoming: Prefs?
   var body: some View {
     Form {

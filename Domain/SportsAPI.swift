@@ -113,7 +113,8 @@ struct SportsAPI: ScheduleProvider {
               library.prefs.follows.contains(league.id)
               || known.contains(where: library.prefs.accepts)
             let national = [
-              "r.test", "r.testw", "f.int", "f.w", "f.q", "f.af", "f.aw", "r.rc", "r.wc", "r.ww",
+              "r.test", "r.testw", "f.int", "f.w", "f.q", "f.afq", "f.af", "f.aw", "r.rc", "r.wc",
+              "r.ww",
               "f.wc", "f.ww",
             ].contains(league.id)
             let nationalFollow =

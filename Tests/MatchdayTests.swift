@@ -215,3 +215,30 @@ extension MatchdayTests {
       "f.epl")
   }
 }
+
+extension MatchdayTests {
+  func testReconcileAndColdLink() throws {
+    var db = Library()
+    var match = game("Cricket.56")
+    db.prefs.offset = 30
+    db.prefs.follows = [Catalog.men]
+    db.merge([match])
+    let pending = db.reminders(now)
+    XCTAssertTrue(ReminderChanges(pending: pending, desired: pending).schedule.isEmpty)
+    match.start.addTimeInterval(7200)
+    db.merge([match])
+    let changed = ReminderChanges(pending: pending, desired: db.reminders(now))
+    XCTAssertEqual(changed.schedule.first?.id, pending.first?.id)
+    XCTAssertEqual(changed.schedule.first?.when, pending.first?.when.addingTimeInterval(7200))
+    let restored = try JSONDecoder().decode(Library.self, from: JSONEncoder().encode(db))
+    XCTAssertEqual(restored.records[try XCTUnwrap(Match.route(match.link))], match)
+    match.phase = .postponed
+    db.merge([match])
+    let cancelled = ReminderChanges(pending: changed.schedule, desired: db.reminders(now))
+    XCTAssertEqual(cancelled.remove, ["kick.Cricket.56"])
+    XCTAssertTrue(cancelled.schedule.isEmpty)
+    XCTAssertTrue(
+      ReminderChanges(pending: pending, desired: db.reminders(now, allowed: false)).schedule.isEmpty
+    )
+  }
+}
