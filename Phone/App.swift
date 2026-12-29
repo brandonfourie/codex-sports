@@ -184,6 +184,7 @@ struct GameList: View {
 struct Agenda: View {
   @EnvironmentObject var s: Store
   @Binding var setup: Bool
+  @ScaledMetric var stripHeight: CGFloat = 62
   @State var selected: Date?
   @State var calendar = false
   @Environment(\.accessibilityReduceMotion) var reduced
@@ -192,16 +193,17 @@ struct Agenda: View {
       let now = clock.date
       let cal = s.p.calendar
       let games = s.library.mine
-      let live = games.filter { $0.phase.running }
+      let live = games.filter { $0.phase.running && !$0.stale(now) }
+      let marked = Set(games.map { cal.startOfDay(for: $0.start) })
       let next = games.first { $0.upcoming(now, cal) }
       let day = cal.startOfDay(for: selected ?? (live.isEmpty ? next?.start : nil) ?? now)
-      let visible = games.filter { !$0.phase.running && $0.start >= day }
+      let visible = games.filter { (!$0.phase.running || $0.stale(now)) && $0.start >= day }
       VStack(spacing: 0) {
         HStack {
           Button("Today") { selected = now }.font(.caption.bold()).frame(minHeight: 44)
           ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
-              HStack(spacing: 3) {
+              LazyHStack(spacing: 3) {
                 ForEach(-60...120, id: \.self) { i in
                   let d = cal.date(byAdding: .day, value: i, to: day)!
                   Button {
@@ -211,7 +213,7 @@ struct Agenda: View {
                       Text(s.p.format(d, "EEE")).font(.caption2)
                       Text(s.p.format(d, "d")).font(.headline.monospacedDigit())
                       Circle().frame(width: 4, height: 4).opacity(
-                        games.contains { cal.isDate($0.start, inSameDayAs: d) } ? 1 : 0)
+                        marked.contains(d) ? 1 : 0)
                     }.frame(minWidth: 44, minHeight: 56).foregroundStyle(
                       i == 0 ? Color.white : Color.primary
                     ).background(
@@ -220,7 +222,7 @@ struct Agenda: View {
                   }.id(i).accessibilityLabel(s.p.day(d))
                 }
               }
-            }.onChange(of: day, initial: true) { _, _ in
+            }.frame(height: stripHeight).onChange(of: day, initial: true) { _, _ in
               withAnimation(reduced ? nil : .easeOut) { proxy.scrollTo(0, anchor: .center) }
             }
           }
@@ -232,7 +234,7 @@ struct Agenda: View {
             Button("Choose teams", systemImage: "plus.circle") { setup = true }
           } else {
             if !live.isEmpty {
-              Section("In progress · last reports") {
+              Section("In progress") {
                 ForEach(live) { m in
                   VStack(alignment: .leading) {
                     Text(s.p.day(m.start) + " · " + m.league.name).font(.caption)

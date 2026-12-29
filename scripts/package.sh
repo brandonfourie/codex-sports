@@ -20,7 +20,7 @@ validate() {
   test "$(plutil -extract DTPlatformName raw "$file")" = iphoneos
   local exe="$1/$(plutil -extract CFBundleExecutable raw "$file")"
   test -x "$exe"
-  lipo -verify_arch arm64 "$exe"
+  lipo "$exe" -verify_arch arm64
   test ! -e "$1/_CodeSignature"
 }
 id=com.brandonfourie.matchday

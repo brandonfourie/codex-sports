@@ -57,7 +57,10 @@ private final class NoRedirect: NSObject, URLSessionTaskDelegate, @unchecked Sen
   ) { completionHandler(nil) }
 }
 // One transport per sport. The ledger deliberately contains no URLs or keys.
-actor Transport {
+protocol Requests {
+  func get(_ path: String, _ query: [String: String], _ key: String) async throws -> Row
+}
+actor Transport: Requests {
   let sport: Sport
   private let session: URLSession
   private var calls = [String: Task<Data, Error>]()
@@ -94,7 +97,10 @@ actor Transport {
       try await Task.sleep(nanoseconds: 1_100_000_000)
     }
     guard active, !Task.isCancelled, next <= Date() else { throw Problem.cooldown }
-    guard history.filter({ now - $0 < 60 }).count < 9 else { throw Problem.quota }
+    if let existing = calls[token] { return try Envelope.read(await existing.value, code: 200) }
+    guard history.count < 98, history.filter({ now - $0 < 60 }).count < 9 else {
+      throw Problem.quota
+    }
     history.append(Date().timeIntervalSince1970)
     UserDefaults.standard.set(history, forKey: ledger)
     let hosts: [Sport: String] = [
@@ -140,7 +146,7 @@ struct Batch {
 }
 protocol ScheduleProvider {
   var sport: Sport { get }
-  func sync(_ client: Transport, key: String, library: Library, now: Date, liveOnly: Bool) async
+  func sync(_ client: any Requests, key: String, library: Library, now: Date, liveOnly: Bool) async
     -> Batch
-  func test(_ client: Transport, key: String) async throws
+  func test(_ client: any Requests, key: String) async throws
 }

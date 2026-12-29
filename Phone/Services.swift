@@ -9,15 +9,16 @@ import UserNotifications
 #endif
 
 enum Vault {
-  static func query(_ sport: Sport) -> [CFString: Any] {
+  static func query(_ sport: Sport) -> [String: Any] {
     [
-      kSecClass: kSecClassGenericPassword, kSecAttrService: Bundle.main.bundleIdentifier!,
-      kSecAttrAccount: sport.id, kSecAttrSynchronizable: false,
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: Bundle.main.bundleIdentifier!,
+      kSecAttrAccount as String: sport.id, kSecAttrSynchronizable as String: false,
     ]
   }
   static func read(_ sport: Sport) -> String? {
     var q = query(sport)
-    q[kSecReturnData] = true
+    q[kSecReturnData as String] = true
     var result: CFTypeRef?
     guard SecItemCopyMatching(q as CFDictionary, &result) == errSecSuccess,
       let data = result as? Data
@@ -30,9 +31,9 @@ enum Vault {
       let status = SecItemDelete(q)
       return status == errSecSuccess || status == errSecItemNotFound
     }
-    let attrs: [CFString: Any] = [
-      kSecValueData: Data(value.utf8),
-      kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+    let attrs: [String: Any] = [
+      kSecValueData as String: Data(value.utf8),
+      kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
     ]
     if SecItemUpdate(q, attrs as CFDictionary) == errSecItemNotFound {
       return SecItemAdd(query(sport).merging(attrs) { $1 } as CFDictionary, nil) == errSecSuccess

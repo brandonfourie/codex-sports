@@ -47,9 +47,11 @@ import UserNotifications
   }
   func change(_ body: (inout Prefs) -> Void) {
     let old = p
-    body(&library.prefs)
+    var value = old
+    body(&value)
+    library.prefs = value
     if old.offline != p.offline || old.cellular != p.cellular { cancel() }
-    if old.spoiler != p.spoiler || old.revealed != p.revealed || !p.events {
+    if old.spoiler != p.spoiler || old.revealed != p.revealed || (old.events && !p.events) {
       alarms.center.removeAllDeliveredNotifications()
     }
     commit()
@@ -105,16 +107,7 @@ import UserNotifications
           report[sport] = "No key"
           continue
         }
-        if live
-          && !snapshot.games.contains(where: {
-            $0.sport == sport && !$0.manual
-              && ($0.phase.running
-                || ($0.phase == .scheduled && !$0.tbc
-                  && abs($0.start.timeIntervalSince(now)) < 7200))
-          })
-        {
-          continue
-        }
+        if live && snapshot.liveCandidates(sport, now: now).isEmpty { continue }
         if !live && !force, let last = snapshot.synced[sport.id], now.timeIntervalSince(last) < 1800
         {
           continue

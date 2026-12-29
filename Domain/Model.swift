@@ -171,7 +171,11 @@ struct Match: Identifiable, Codable, Hashable {
       && (tbc ? calendar.startOfDay(for: start) >= calendar.startOfDay(for: now) : start >= now)
   }
   func status(_ now: Date, _ p: Prefs) -> String {
-    if p.hidden(self) && (phase.running || phase == .final) { return "Spoilers hidden" }
+    if p.hidden(self)
+      && (phase.running || phase == .final || phase == .unknown || phase == .abandoned)
+    {
+      return "Spoilers hidden"
+    }
     if stale(now) { return "Last report" }
     if phase == .scheduled { return tbc ? "TBC" : p.time(start) }
     return period.isEmpty ? phase.rawValue : phase.rawValue + " · " + period
@@ -236,8 +240,19 @@ struct Library: Codable {
   var prefs = Prefs()
   var records = [String: Match]()
   var synced = [String: Date]()
+  // Keep the provider record intact when a manually entered game is later confirmed.
+  // The local version stays editable and retains its saved links and alert preferences.
   var games: [Match] {
-    records.values.sorted { $0.start == $1.start ? $0.id < $1.id : $0.start < $1.start }
+    let local = records.values.filter(\.manual)
+    let unique = records.values.filter { m in
+      m.manual
+        || !local.contains { other in
+          other.league.id == m.league.id && Set([other.a.id, other.b.id]) == Set([m.a.id, m.b.id])
+            && abs(other.start.timeIntervalSince(m.start)) < 60
+        }
+    }
+
+    return unique.sorted { $0.start == $1.start ? $0.id < $1.id : $0.start < $1.start }
   }
   var mine: [Match] { games.filter(prefs.accepts) }
   func ranked(_ now: Date) -> [Match] {
@@ -263,6 +278,9 @@ struct Library: Codable {
     for var m in batch {
       if let old = records[m.id] {
         guard old.updated <= m.updated else { continue }
+        if m.venue.isEmpty { m.venue = old.venue }
+        if m.sourceLeague.isEmpty { m.sourceLeague = old.sourceLeague }
+        if m.season.isEmpty { m.season = old.season }
         if m.table.isEmpty { m.table = old.table }
         if m.timeline.isEmpty { m.timeline = old.timeline }
         if m.lineup.isEmpty { m.lineup = old.lineup }
@@ -277,13 +295,24 @@ struct Library: Codable {
       records[m.id] = m
     }
   }
+  func liveCandidates(_ sport: Sport, now: Date) -> [Match] {
+    games.filter { m in
+      m.sport == sport && !m.manual
+        && (m.phase.running
+          || (m.phase == .scheduled && !m.tbc && m.start.timeIntervalSince(now) <= 900
+            && m.start.timeIntervalSince(now) >= -7200))
+    }.sorted { a, b in
+      if prefs.accepts(a) != prefs.accepts(b) { return prefs.accepts(a) }
+      return a.updated < b.updated
+    }
+  }
   func widget(_ now: Date, mode: Int) -> [Match] {
     let c = prefs.calendar
     let filtered = mine.filter { m in
       switch mode {
-      case 1: return c.isDate(m.start, inSameDayAs: now) || m.phase.running
+      case 1: return c.isDate(m.start, inSameDayAs: now) || (m.phase.running && !m.stale(now))
       case 2: return m.phase.running || m.phase == .final
-      default: return m.phase.running || m.upcoming(now, c)
+      default: return (m.phase.running && !m.stale(now)) || m.upcoming(now, c)
       }
     }
     return filtered.sorted { a, b in

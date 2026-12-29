@@ -3,7 +3,7 @@ import Foundation
 struct SportsAPI: ScheduleProvider {
   let sport: Sport
   var path: String { sport == .rugby ? "games" : "fixtures" }
-  func test(_ client: Transport, key: String) async throws {
+  func test(_ client: any Requests, key: String) async throws {
     let root = try await client.get("leagues", [:], key)
     guard !root.rows("response").isEmpty else { throw Problem.response }
   }
@@ -35,7 +35,7 @@ struct SportsAPI: ScheduleProvider {
       let r = row.obj("teams").obj(side)
       let name = r.str("name")
       guard !name.isEmpty, Int(r.str("id")) != nil else { return nil }
-      let id = sport.id + ".team." + r.str("id")
+      let id = sport.id + (women ? ".women.team." : ".team.") + r.str("id")
       if let known = aliases[id] { return known }
       let lookup =
         women && !name.hasSuffix(" W") && !name.hasSuffix(" Women") ? name + " Women" : name
@@ -76,7 +76,7 @@ struct SportsAPI: ScheduleProvider {
     }
     return m
   }
-  func sync(_ client: Transport, key: String, library: Library, now: Date, liveOnly: Bool) async
+  func sync(_ client: any Requests, key: String, library: Library, now: Date, liveOnly: Bool) async
     -> Batch
   {
     var batch = Batch()
@@ -92,10 +92,7 @@ struct SportsAPI: ScheduleProvider {
       let year = Calendar(identifier: .gregorian).component(.year, from: now)
       var jobs = [(Item, [String: String], Int)]()
       if liveOnly {
-        for m in existing.filter({
-          $0.phase.running
-            || ($0.phase == .scheduled && !$0.tbc && abs($0.start.timeIntervalSince(now)) < 7200)
-        }) {
+        for m in library.liveCandidates(sport, now: now) {
           jobs.append(
             (
               m.league, ["id": String(m.id.split(separator: ".").last!)],
@@ -126,8 +123,13 @@ struct SportsAPI: ScheduleProvider {
               followed || (national && nationalFollow)
               || (!national && !nationalFollow && league.id != "r.6")
             let age = known.map(\.updated).max().map { now.timeIntervalSince($0) } ?? 1e9
+            let nextThirty = known.contains {
+              library.prefs.accepts($0) && $0.upcoming(now, library.prefs.calendar)
+                && $0.start.timeIntervalSince(now) < 30 * 86400
+            }
+            let boost = nextThirty && age >= 1800 ? -60 : 0
             let priority =
-              (season == year ? 0 : season < year ? 4 : 8) + (interest ? 0 : 16)
+              boost + (season == year ? 0 : season < year ? 4 : 8) + (interest ? 0 : 16)
               + (age < 21600 ? 40 : 0)
             jobs.append((league, ["league": id, "season": String(season)], priority))
           }
@@ -145,8 +147,11 @@ struct SportsAPI: ScheduleProvider {
           }
           for row in rows {
             if var match = decode(row, league: league, now: now, aliases: aliases) {
-              match.remoteA = sport.id + ".team." + row.obj("teams").obj("home").str("id")
-              match.remoteB = sport.id + ".team." + row.obj("teams").obj("away").str("id")
+              let prefix =
+                ["f.w", "f.aw", "f.ww", "r.ww", "r.testw"].contains(league.id)
+                ? ".women.team." : ".team."
+              match.remoteA = sport.id + prefix + row.obj("teams").obj("home").str("id")
+              match.remoteB = sport.id + prefix + row.obj("teams").obj("away").str("id")
               aliases[match.remoteA] = match.a
               aliases[match.remoteB] = match.b
               batch.matches.append(match)
@@ -159,7 +164,7 @@ struct SportsAPI: ScheduleProvider {
     } catch { batch.issue = error as? Problem ?? .offline }
     return batch
   }
-  func standings(_ client: Transport, key: String, match: Match) async throws -> [String] {
+  func standings(_ client: any Requests, key: String, match: Match) async throws -> [String] {
     let data = try await client.get(
       "standings", ["league": match.sourceLeague, "season": match.season], key)
     let groups =

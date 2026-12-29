@@ -125,3 +125,93 @@ final class MatchdayTests: XCTestCase {
     } catch { XCTAssertEqual(error as? Problem, .key) }
   }
 }
+
+// No real credentials, sockets or provider data. Calls exercise the same sync path as the phone.
+private actor ScriptedRequests: Requests {
+  var trace = [String]()
+  func get(_ path: String, _ query: [String: String], _ key: String) async throws -> Row {
+    trace.append(path)
+    switch path {
+    case "series":
+      if query["offset"] == "0" {
+        return [
+          "data": [["name": "India tour of South Africa 2025", "id": "series"]],
+          "info": ["totalRows": 2],
+        ]
+      }
+      return [
+        "data": [["name": "South Africa tour of Pakistan 2025", "id": "unavailable"]],
+        "info": ["totalRows": 2],
+      ]
+    case "series_info":
+      if query["id"] == "unavailable" { throw Problem.quota }
+      let row: Row = [
+        "id": "fixture", "dateTimeGMT": "2025-07-28T00:30:00", "status": "Match not started",
+        "teams": ["India", "South Africa"],
+      ]
+      return ["data": ["matchList": [row, row]]]
+    default: throw Problem.offline
+    }
+  }
+}
+extension MatchdayTests {
+  func testPartialPageAndRetry() async {
+    var db = Library()
+    db.prefs.follows = [Catalog.men]
+    db.merge([game("local.1")])
+    let fake = ScriptedRequests()
+    let result = await Cricket().sync(fake, key: "", library: db, now: now, liveOnly: false)
+    db.merge(result.matches)
+    let paths = await fake.trace
+    XCTAssertTrue(paths.contains("series_info"))
+    XCTAssertEqual(result.issue, .quota)
+    XCTAssertEqual(db.mine.count, 2)
+    XCTAssertEqual(db.records["Cricket.fixture"]?.b.id, Catalog.men)
+    let failed = await SportsAPI(sport: .rugby).sync(
+      fake, key: "", library: db, now: now, liveOnly: false)
+    db.merge(failed.matches)
+    XCTAssertEqual(failed.issue, .offline)
+    XCTAssertEqual(db.mine.count, 2)
+  }
+  func testReminderWindowAndPrecedence() {
+    var db = Library()
+    db.prefs.follows = [Catalog.men]
+    db.prefs.offset = 1440
+    db.prefs.overrides = ["Cricket": 60, "c.int": 30, Catalog.men: 15, "1": 0]
+    db.merge((1...70).map { game(String($0), days: $0) })
+    let alerts = db.reminders(now)
+    XCTAssertEqual(alerts.count, 60)
+    XCTAssertEqual(alerts.first?.when, now.addingTimeInterval(86400))
+    XCTAssertEqual(alerts.last?.game, "60")
+    XCTAssertEqual(alerts[1].when, now.addingTimeInterval(2 * 86400 - 900))
+    db.prefs.quiet = true
+    db.prefs.quietStart = 0
+    db.prefs.quietEnd = 23
+    XCTAssertTrue(db.reminders(now).isEmpty)
+    db.prefs.quiet = false
+    db.prefs.toggle(Catalog.men)
+    XCTAssertEqual(db.reminders(now).map(\.game), ["1"])
+    db.prefs.overrides.removeValue(forKey: "1")
+    XCTAssertTrue(db.reminders(now).isEmpty)
+  }
+  func testAmbiguousSquadsAndDuplicateSources() {
+    let row: Row = [
+      "id": "abc", "teams": ["South Africa", "Ireland"], "date": "2025-07-02", "status": "TBC",
+    ]
+    let youth = Cricket().decode(row, series: "ICC Under-19 World Cup", now: now)
+    XCTAssertNotNil(youth)
+    XCTAssertNotEqual(youth?.a.id, Catalog.men)
+    XCTAssertEqual(youth?.tbc, true)
+    XCTAssertNil(Cricket().decode(row, series: "Unknown", now: now))
+    var db = Library()
+    db.merge([game("local.1"), game("network")])
+    XCTAssertEqual(db.games.map(\.id), ["local.1"])
+    XCTAssertEqual(db.records.count, 2)
+    let api = SportsAPI(sport: .football)
+    XCTAssertNil(
+      api.competition(["league": ["name": "Premier League"], "country": ["name": "Malta"]]))
+    XCTAssertEqual(
+      api.competition(["league": ["name": "Premier League"], "country": ["name": "England"]])?.id,
+      "f.epl")
+  }
+}

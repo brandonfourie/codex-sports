@@ -2,7 +2,7 @@ import Foundation
 
 struct Cricket: ScheduleProvider {
   let sport = Sport.cricket
-  func test(_ client: Transport, key: String) async throws {
+  func test(_ client: any Requests, key: String) async throws {
     _ = try await client.get("series", ["offset": "0"], key)
   }
   func category(_ name: String) -> Item? {
@@ -11,14 +11,19 @@ struct Cricket: ScheduleProvider {
       ("sa20", "c.20"), ("4-day", "c.4"), ("4 day", "c.4"), ("one-day cup", "c.1"),
       ("one day cup", "c.1"), ("t20", "c.t"),
     ]
-    if title.contains("icc") { return Catalog.base.first { $0.id == "c.icc" } }
+    if title.contains("icc ") || title.hasPrefix("icc") {
+      return Catalog.base.first { $0.id == "c.icc" }
+    }
     if let pair = patterns.first(where: {
       title.contains($0.0) && ($0.1 == "c.20" || title.contains("csa"))
     }) {
       return Catalog.base.first { $0.id == pair.1 }
     }
     if (title.contains("tour of") || title.contains("tri-series"))
-      && !["under", "u19", " a tour", "emerging", "legends", "xi ", "academy"].contains(
+      && ![
+        "under", "u19", " a tour", "tour of south africa a", "u-19", "a team", "emerging",
+        "legends", "xi ", "academy",
+      ].contains(
         where: title.contains)
     {
       return Catalog.base.first { $0.id == "c.int" }
@@ -27,10 +32,13 @@ struct Cricket: ScheduleProvider {
   }
   func decode(_ row: Row, series: String, now: Date) -> Match? {
     guard let league = category(series), let teams = row["teams"] as? [String], teams.count == 2,
-      !row.str("id").isEmpty, !teams.contains(""), !teams.contains("TBC")
+      !row.str("id").isEmpty, row.str("id").allSatisfy({ $0.isLetter || $0.isNumber || $0 == "-" }),
+      !teams.contains(""), !teams.contains("TBC")
     else { return nil }
     let label = (series + " " + row.str("name")).lowercased()
-    let women = label.contains("women")
+    let women =
+      label.contains("women")
+      || teams.contains { $0.hasSuffix(" W") || $0.lowercased().contains("women") }
     let youth = ["u19", "under-19", "under 19", "u-19"].contains(where: label.contains)
     func team(_ value: String) -> Item {
       var name = value
@@ -68,14 +76,14 @@ struct Cricket: ScheduleProvider {
     } else if s.contains("abandon") {
       m.phase = .abandoned
     } else if row["matchEnded"] as? Bool == true
-      || [" won", "draw", "tied", "no result"].contains(where: s.contains)
+      || [" won by", "match drawn", "match tied", "no result"].contains(where: s.contains)
     {
       m.phase = .final
     } else if s.contains("rain") {
       m.phase = .rain
     } else if ["stumps", "break", "lunch", "tea break"].contains(where: s.contains) {
       m.phase = .pause
-    } else if s.contains("not started") || row["matchStarted"] as? Bool == false
+    } else if s.contains("not started") || m.tbc || row["matchStarted"] as? Bool == false
       || s.contains("scheduled")
     {
       m.phase = .scheduled
@@ -107,17 +115,14 @@ struct Cricket: ScheduleProvider {
     }
     return m
   }
-  func sync(_ client: Transport, key: String, library: Library, now: Date, liveOnly: Bool) async
+  func sync(_ client: any Requests, key: String, library: Library, now: Date, liveOnly: Bool) async
     -> Batch
   {
     var batch = Batch()
     let prior = library.games.filter { $0.sport == .cricket && !$0.manual }
     do {
       if liveOnly {
-        for m in prior.filter({
-          $0.phase.running
-            || (!$0.tbc && $0.phase == .scheduled && abs($0.start.timeIntervalSince(now)) < 7200)
-        }).sorted(by: { library.prefs.accepts($0) && !library.prefs.accepts($1) }).prefix(5) {
+        for m in library.liveCandidates(.cricket, now: now).prefix(5) {
           let root = try await client.get("match_info", ["id": String(m.id.dropFirst(8))], key)
           if let updated = decode(
             root.obj("data"), series: m.stage.components(separatedBy: " · ")[0], now: now)
@@ -134,9 +139,25 @@ struct Cricket: ScheduleProvider {
       let noNext = !prior.contains {
         library.prefs.accepts($0) && $0.upcoming(now, library.prefs.calendar)
       }
-      for search in (needsSA ? ["South Africa", ""] : [""]) {
+      var searches = [String]()
+      if needsSA { searches.append("South Africa") }
+      if library.prefs.follows.contains("c.icc") || needsSA { searches.append("ICC") }
+      if !library.prefs.follows.isDisjoint(with: ["c.4", "c.1", "c.t"]) { searches.append("CSA") }
+      if library.prefs.follows.contains("c.20")
+        || Catalog.base.contains(where: {
+          $0.sport == .cricket && !$0.league && ![Catalog.men, Catalog.women].contains($0.id)
+            && library.prefs.follows.contains($0.id)
+        })
+      {
+        searches.append("SA20")
+      }
+      searches.append("")
+      var available = 9
+      for search in searches {
         var offset = 0
-        for _ in 0..<(noNext ? 3 : 1) {
+        for _ in 0..<(noNext && search == "South Africa" ? 3 : 1) {
+          guard available > 3 else { break }
+          available -= 1
           var params = ["offset": String(offset)]
           if !search.isEmpty { params["search"] = search }
           let root = try await client.get("series", params, key)
@@ -166,13 +187,17 @@ struct Cricket: ScheduleProvider {
           $0.phase.running || abs($0.start.timeIntervalSince(now)) < 86400 * 30
         }
         let fresh = known.contains { now.timeIntervalSince($0.updated) < 21600 }
+        let squad = name.lowercased().contains("women") ? Catalog.women : Catalog.men
+        let focus =
+          library.prefs.follows.contains(squad)
+          && name.localizedCaseInsensitiveContains("South Africa")
         let weight =
-          (relevant ? 0 : 10) + (fresh ? 25 : 0) + (soon ? 0 : 2)
+          (focus ? -6 : 0) + (relevant ? 0 : 10) + (fresh ? 25 : 0) + (soon ? 0 : 2)
           + (years.contains(year - 1) ? 4 : 0)
         jobs.append((id, name, weight))
       }
       if jobs.isEmpty { throw Problem.response }
-      for (id, name, _) in jobs.sorted(by: { $0.2 < $1.2 }).prefix(6) {
+      for (id, name, _) in jobs.sorted(by: { $0.2 < $1.2 }).prefix(available) {
         let root = try await client.get("series_info", ["id": id, "offset": "0"], key)
         let data = root.obj("data")
         let rows = data.rows("matchList")
