@@ -1,0 +1,856 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		ADAA29927D18B35B83A4E2A4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Domain/Cricket.swift";
+			sourceTree = "<group>";
+		};
+		1FCEB8BD1DA67F10D81E0C95 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Domain/Model.swift";
+			sourceTree = "<group>";
+		};
+		B8A3CDC9D9873F6CA5CACB13 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Domain/SportsAPI.swift";
+			sourceTree = "<group>";
+		};
+		33AA107AFA931C2CB3C606EA = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Domain/Transport.swift";
+			sourceTree = "<group>";
+		};
+		F85C006F092F98F1EBBB508C = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Phone/App.swift";
+			sourceTree = "<group>";
+		};
+		B3F540DDFF0A4B07BB0F6C5E = {
+			isa = PBXFileReference;
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Phone/Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		6E68A7D5C1D1BA12CEE795A1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Phone/Browse.swift";
+			sourceTree = "<group>";
+		};
+		07F35E96D7783BB5432BD881 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Phone/Details.swift";
+			sourceTree = "<group>";
+		};
+		DF16560D2DEBBC94D659E7A4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Phone/Services.swift";
+			sourceTree = "<group>";
+		};
+		D72E1EEF872883E13413A971 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Phone/Settings.swift";
+			sourceTree = "<group>";
+		};
+		70213643F89BACEECA2F092F = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Phone/Store.swift";
+			sourceTree = "<group>";
+		};
+		F7331289F9C586E3D7AB6976 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Shared/Surface.swift";
+			sourceTree = "<group>";
+		};
+		C1A6AB05E4A4312BA2A4A6D2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Extension/Widgets.swift";
+			sourceTree = "<group>";
+		};
+		A07098B5D6149B48DFD488C4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/MatchdayTests.swift";
+			sourceTree = "<group>";
+		};
+		D227731F4738AB0A78D206DF = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "UITests/Flows.swift";
+			sourceTree = "<group>";
+		};
+		96F1CBA5E0D6D22A4446EE0D = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			path = "Config/Core.plist";
+			sourceTree = "<group>";
+		};
+		CC56CC56B3BE9211EAE43BE8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.entitlements";
+			path = "Config/Full.entitlements";
+			sourceTree = "<group>";
+		};
+		C79DC779A8E74B2B94A337DD = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			path = "Config/Full.plist";
+			sourceTree = "<group>";
+		};
+		D1C2AE56E263090B16D995D6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.entitlements";
+			path = "Config/Widgets.entitlements";
+			sourceTree = "<group>";
+		};
+		E101B0D7D56E795877B5535A = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			path = "Config/Widgets.plist";
+			sourceTree = "<group>";
+		};
+		6971E1C538762D325DDC5D78 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = "MatchdayWidgets.appex";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		24B7902A8062C831CAE72B1D = {
+			isa = PBXBuildFile;
+			fileRef = F7331289F9C586E3D7AB6976;
+		};
+		81CAB7A68029E675B0A747A5 = {
+			isa = PBXBuildFile;
+			fileRef = C1A6AB05E4A4312BA2A4A6D2;
+		};
+		E8FE1196CF8715F0FA96287F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (24B7902A8062C831CAE72B1D, 81CAB7A68029E675B0A747A5);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10F3F2F867D997500BDCA8F7 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0D92512CA214A120B1EEEBE = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		002A413E008023718A296BB7 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.widgets";
+				INFOPLIST_FILE = "Config/Widgets.plist";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets.entitlements";
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = FULL;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+			};
+		};
+		0490E5F347BEE5645D5384D9 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.widgets";
+				INFOPLIST_FILE = "Config/Widgets.plist";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets.entitlements";
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = FULL;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+			};
+		};
+		D2C75705FA26C24450D81068 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (002A413E008023718A296BB7, 0490E5F347BEE5645D5384D9);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		15A7395FA0DC3FEF79CD0C9D = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D2C75705FA26C24450D81068;
+			buildPhases = (E8FE1196CF8715F0FA96287F, 10F3F2F867D997500BDCA8F7, A0D92512CA214A120B1EEEBE);
+			buildRules = ();
+			dependencies = ();
+			name = MatchdayWidgets;
+			productName = MatchdayWidgets;
+			productReference = 6971E1C538762D325DDC5D78;
+			productType = "com.apple.product-type.app-extension";
+		};
+		26914CE4AD9985060BFAF12A = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "Matchday-Full.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		B247AFD77BB100DE3AEAF2F8 = {
+			isa = PBXBuildFile;
+			fileRef = ADAA29927D18B35B83A4E2A4;
+		};
+		ED867C9202FA9EF59CF5D683 = {
+			isa = PBXBuildFile;
+			fileRef = 1FCEB8BD1DA67F10D81E0C95;
+		};
+		D11F5FC511CD7F896CE208A4 = {
+			isa = PBXBuildFile;
+			fileRef = B8A3CDC9D9873F6CA5CACB13;
+		};
+		DD2384733CAB272BEC251AAA = {
+			isa = PBXBuildFile;
+			fileRef = 33AA107AFA931C2CB3C606EA;
+		};
+		AF1E4699747CCBBACD978AE9 = {
+			isa = PBXBuildFile;
+			fileRef = F85C006F092F98F1EBBB508C;
+		};
+		9E84762D1F9B4B754A04CC5A = {
+			isa = PBXBuildFile;
+			fileRef = 6E68A7D5C1D1BA12CEE795A1;
+		};
+		398D03D65501926421789452 = {
+			isa = PBXBuildFile;
+			fileRef = 07F35E96D7783BB5432BD881;
+		};
+		C339BEE888EE305D2894CA6B = {
+			isa = PBXBuildFile;
+			fileRef = DF16560D2DEBBC94D659E7A4;
+		};
+		5B7D23866889152235581A00 = {
+			isa = PBXBuildFile;
+			fileRef = D72E1EEF872883E13413A971;
+		};
+		2CE5D997ADE29AD12D6DA11E = {
+			isa = PBXBuildFile;
+			fileRef = 70213643F89BACEECA2F092F;
+		};
+		807F862E6390B5FFC1501C60 = {
+			isa = PBXBuildFile;
+			fileRef = F7331289F9C586E3D7AB6976;
+		};
+		1221B7C26710C93454D94AB6 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (B247AFD77BB100DE3AEAF2F8, ED867C9202FA9EF59CF5D683, D11F5FC511CD7F896CE208A4, DD2384733CAB272BEC251AAA, AF1E4699747CCBBACD978AE9, 9E84762D1F9B4B754A04CC5A, 398D03D65501926421789452, C339BEE888EE305D2894CA6B, 5B7D23866889152235581A00, 2CE5D997ADE29AD12D6DA11E, 807F862E6390B5FFC1501C60);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E68FD1C8F97BDB148BDAC76 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8CD37B75E4E9D377F1F4313 = {
+			isa = PBXBuildFile;
+			fileRef = B3F540DDFF0A4B07BB0F6C5E;
+		};
+		E687ECF7E8DD2CB98D0A2039 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (E8CD37B75E4E9D377F1F4313);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A6035FA3D106CE915AB8733 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 15A7395FA0DC3FEF79CD0C9D;
+			remoteInfo = MatchdayWidgets;
+		};
+		0C323CA22FA5FB573A5286B8 = {
+			isa = PBXTargetDependency;
+			target = 15A7395FA0DC3FEF79CD0C9D;
+			targetProxy = 6A6035FA3D106CE915AB8733;
+		};
+		73E47E1838B430E752D93AB0 = {
+			isa = PBXBuildFile;
+			fileRef = 6971E1C538762D325DDC5D78;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy);
+			};
+		};
+		355AAFFD44E945B9D6F7FEE5 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (73E47E1838B430E752D93AB0);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CCF667C697A9DD4D4DE7E3C7 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday";
+				PRODUCT_MODULE_NAME = Matchday;
+				INFOPLIST_FILE = "Config/Full.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				CODE_SIGN_ENTITLEMENTS = "Config/Full.entitlements";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = FULL;
+			};
+		};
+		D0F305729C0005A373668099 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday";
+				PRODUCT_MODULE_NAME = Matchday;
+				INFOPLIST_FILE = "Config/Full.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				CODE_SIGN_ENTITLEMENTS = "Config/Full.entitlements";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = FULL;
+			};
+		};
+		052839FEBB556AACBC51FC14 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (CCF667C697A9DD4D4DE7E3C7, D0F305729C0005A373668099);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		267E5BEA968379793683FAF5 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 052839FEBB556AACBC51FC14;
+			buildPhases = (1221B7C26710C93454D94AB6, 9E68FD1C8F97BDB148BDAC76, E687ECF7E8DD2CB98D0A2039, 355AAFFD44E945B9D6F7FEE5);
+			buildRules = ();
+			dependencies = (0C323CA22FA5FB573A5286B8);
+			name = "Matchday-Full";
+			productName = "Matchday-Full";
+			productReference = 26914CE4AD9985060BFAF12A;
+			productType = "com.apple.product-type.application";
+		};
+		ACC5AA2CAD8EADBB7B00942B = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.cfe-bundle";
+			includeInIndex = 0;
+			path = "FullTests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		2179A2DD6DD0C9172FBF86A7 = {
+			isa = PBXBuildFile;
+			fileRef = A07098B5D6149B48DFD488C4;
+		};
+		A514EBC074125B06ECC3E871 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (2179A2DD6DD0C9172FBF86A7);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81B288103D33024728872862 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B915C29165C782FCC749FCD9 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDB04D28DFDE5FD9AAEF388A = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 267E5BEA968379793683FAF5;
+			remoteInfo = "Matchday-Full";
+		};
+		2EE405EB6AAABED7789BF3D2 = {
+			isa = PBXTargetDependency;
+			target = 267E5BEA968379793683FAF5;
+			targetProxy = EDB04D28DFDE5FD9AAEF388A;
+		};
+		3C32D14D3A6B967373B74484 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.FullTests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Matchday-Full.app/Matchday-Full";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		ACDD9EB10E79C7E9F1A9082E = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.FullTests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Matchday-Full.app/Matchday-Full";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		F6E404FEFEFAAD826A422817 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (3C32D14D3A6B967373B74484, ACDD9EB10E79C7E9F1A9082E);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE9946C4F4556DC83CB1169C = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F6E404FEFEFAAD826A422817;
+			buildPhases = (A514EBC074125B06ECC3E871, 81B288103D33024728872862, B915C29165C782FCC749FCD9);
+			buildRules = ();
+			dependencies = (2EE405EB6AAABED7789BF3D2);
+			name = FullTests;
+			productName = FullTests;
+			productReference = ACC5AA2CAD8EADBB7B00942B;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6F67B20D586C89E38C95124D = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.cfe-bundle";
+			includeInIndex = 0;
+			path = "FullUITests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		87D3692B31C42B3BBCD66EEE = {
+			isa = PBXBuildFile;
+			fileRef = D227731F4738AB0A78D206DF;
+		};
+		AB37DBCC86472FA640E20D06 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (87D3692B31C42B3BBCD66EEE);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB5C56CDBBAE13570D805569 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58377EE3EF6EB75E9E90E2DC = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		16A9B488E04CADA7C22AB80E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 267E5BEA968379793683FAF5;
+			remoteInfo = "Matchday-Full";
+		};
+		CCDD801F5EE66198E6AB932D = {
+			isa = PBXTargetDependency;
+			target = 267E5BEA968379793683FAF5;
+			targetProxy = 16A9B488E04CADA7C22AB80E;
+		};
+		ECDDF79B8B911D539D43422B = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.FullUITests";
+				TEST_TARGET_NAME = "Matchday-Full";
+			};
+		};
+		BC2E98541C33C719864EB5BC = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.FullUITests";
+				TEST_TARGET_NAME = "Matchday-Full";
+			};
+		};
+		FE620F33F41AC31D5CCCCF6C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (ECDDF79B8B911D539D43422B, BC2E98541C33C719864EB5BC);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FC7919509F2F6516DACB9E80 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE620F33F41AC31D5CCCCF6C;
+			buildPhases = (AB37DBCC86472FA640E20D06, FB5C56CDBBAE13570D805569, 58377EE3EF6EB75E9E90E2DC);
+			buildRules = ();
+			dependencies = (CCDD801F5EE66198E6AB932D);
+			name = FullUITests;
+			productName = FullUITests;
+			productReference = 6F67B20D586C89E38C95124D;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C1FAF98A90E2FC0DE8237D4E = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "Matchday-Core.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		CD9073453919A639C69D0091 = {
+			isa = PBXBuildFile;
+			fileRef = ADAA29927D18B35B83A4E2A4;
+		};
+		EB95F76DBA102D7E6C8D3B19 = {
+			isa = PBXBuildFile;
+			fileRef = 1FCEB8BD1DA67F10D81E0C95;
+		};
+		16B19D80884E3853FC27D8F2 = {
+			isa = PBXBuildFile;
+			fileRef = B8A3CDC9D9873F6CA5CACB13;
+		};
+		AC31B473ABD06C72AEF63201 = {
+			isa = PBXBuildFile;
+			fileRef = 33AA107AFA931C2CB3C606EA;
+		};
+		72FDF8ACA99E84EE263C537D = {
+			isa = PBXBuildFile;
+			fileRef = F85C006F092F98F1EBBB508C;
+		};
+		7B510DC7F219C6DF5B3536C1 = {
+			isa = PBXBuildFile;
+			fileRef = 6E68A7D5C1D1BA12CEE795A1;
+		};
+		1ACE365DBA7AFC2E909E9787 = {
+			isa = PBXBuildFile;
+			fileRef = 07F35E96D7783BB5432BD881;
+		};
+		8E69E357F3502DA819550355 = {
+			isa = PBXBuildFile;
+			fileRef = DF16560D2DEBBC94D659E7A4;
+		};
+		AE39E043F0667E81B8F8E84B = {
+			isa = PBXBuildFile;
+			fileRef = D72E1EEF872883E13413A971;
+		};
+		8A800E3A37B3B69A5ED8DE42 = {
+			isa = PBXBuildFile;
+			fileRef = 70213643F89BACEECA2F092F;
+		};
+		5F1E8688D53D2EC93F37C6C2 = {
+			isa = PBXBuildFile;
+			fileRef = F7331289F9C586E3D7AB6976;
+		};
+		DFE23EFA111561B9D0881306 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CD9073453919A639C69D0091, EB95F76DBA102D7E6C8D3B19, 16B19D80884E3853FC27D8F2, AC31B473ABD06C72AEF63201, 72FDF8ACA99E84EE263C537D, 7B510DC7F219C6DF5B3536C1, 1ACE365DBA7AFC2E909E9787, 8E69E357F3502DA819550355, AE39E043F0667E81B8F8E84B, 8A800E3A37B3B69A5ED8DE42, 5F1E8688D53D2EC93F37C6C2);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19CBF39F741E492CE854696D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56F97DC865DA2084C959B0EE = {
+			isa = PBXBuildFile;
+			fileRef = B3F540DDFF0A4B07BB0F6C5E;
+		};
+		72746388E66478F7CF2AACF5 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (56F97DC865DA2084C959B0EE);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D4DA210F32EAD205773404F = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday";
+				PRODUCT_MODULE_NAME = Matchday;
+				INFOPLIST_FILE = "Config/Core.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+		};
+		0C5AAC7DAFA7CEC296D0843D = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday";
+				PRODUCT_MODULE_NAME = Matchday;
+				INFOPLIST_FILE = "Config/Core.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+		};
+		B83057BA5D10B41B027C83A4 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (7D4DA210F32EAD205773404F, 0C5AAC7DAFA7CEC296D0843D);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8A221DEB94A20C88507769F1 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B83057BA5D10B41B027C83A4;
+			buildPhases = (DFE23EFA111561B9D0881306, 19CBF39F741E492CE854696D, 72746388E66478F7CF2AACF5);
+			buildRules = ();
+			dependencies = ();
+			name = "Matchday-Core";
+			productName = "Matchday-Core";
+			productReference = C1FAF98A90E2FC0DE8237D4E;
+			productType = "com.apple.product-type.application";
+		};
+		FB1F1CF0463CA09D500F041C = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.cfe-bundle";
+			includeInIndex = 0;
+			path = "CoreTests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		748A190C20190A177715D3F1 = {
+			isa = PBXBuildFile;
+			fileRef = A07098B5D6149B48DFD488C4;
+		};
+		F653DB5612C95B3246AD68F9 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (748A190C20190A177715D3F1);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C3DDC7224623EF72F78844B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A40255FB106375BCC0D005E = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		44C1953736742ADDCFCA985D = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 8A221DEB94A20C88507769F1;
+			remoteInfo = "Matchday-Core";
+		};
+		69039AA943FFB87288B92D53 = {
+			isa = PBXTargetDependency;
+			target = 8A221DEB94A20C88507769F1;
+			targetProxy = 44C1953736742ADDCFCA985D;
+		};
+		39C608DB415B2AE2510C0F23 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.CoreTests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Matchday-Core.app/Matchday-Core";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		6DA8CCC7EB5A3F9CA17D5CA4 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.CoreTests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Matchday-Core.app/Matchday-Core";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		07A10A77926B6D6C19181F25 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (39C608DB415B2AE2510C0F23, 6DA8CCC7EB5A3F9CA17D5CA4);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		895A53212D176FF847693F3A = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07A10A77926B6D6C19181F25;
+			buildPhases = (F653DB5612C95B3246AD68F9, 7C3DDC7224623EF72F78844B, 6A40255FB106375BCC0D005E);
+			buildRules = ();
+			dependencies = (69039AA943FFB87288B92D53);
+			name = CoreTests;
+			productName = CoreTests;
+			productReference = FB1F1CF0463CA09D500F041C;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A21D9B6E95EAF6B3F4EB823D = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.cfe-bundle";
+			includeInIndex = 0;
+			path = "CoreUITests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		58EC888A7EE20BBC054BC8EF = {
+			isa = PBXBuildFile;
+			fileRef = D227731F4738AB0A78D206DF;
+		};
+		A17D53ECC4B828B62D1F4049 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (58EC888A7EE20BBC054BC8EF);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10DAD9ADA2F23EB7A197EB96 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F09C42D9D7413536A5F32841 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6C6EAFB60C6E8B48CA671200 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 8A221DEB94A20C88507769F1;
+			remoteInfo = "Matchday-Core";
+		};
+		6AC78AAEA8AC29C3C271D0C7 = {
+			isa = PBXTargetDependency;
+			target = 8A221DEB94A20C88507769F1;
+			targetProxy = 6C6EAFB60C6E8B48CA671200;
+		};
+		3B7F7CE132ECD50E5FA5BB1B = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.CoreUITests";
+				TEST_TARGET_NAME = "Matchday-Core";
+			};
+		};
+		FC0F37F470359E5080F54743 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.brandonfourie.matchday.CoreUITests";
+				TEST_TARGET_NAME = "Matchday-Core";
+			};
+		};
+		1182352182DE6F7A52EB137B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (3B7F7CE132ECD50E5FA5BB1B, FC0F37F470359E5080F54743);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		40C5FA67BA1BD8006499022F = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1182352182DE6F7A52EB137B;
+			buildPhases = (A17D53ECC4B828B62D1F4049, 10DAD9ADA2F23EB7A197EB96, F09C42D9D7413536A5F32841);
+			buildRules = ();
+			dependencies = (6AC78AAEA8AC29C3C271D0C7);
+			name = CoreUITests;
+			productName = CoreUITests;
+			productReference = A21D9B6E95EAF6B3F4EB823D;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = PBXGroup;
+			name = Products;
+			children = (6971E1C538762D325DDC5D78, 26914CE4AD9985060BFAF12A, ACC5AA2CAD8EADBB7B00942B, 6F67B20D586C89E38C95124D, C1FAF98A90E2FC0DE8237D4E, FB1F1CF0463CA09D500F041C, A21D9B6E95EAF6B3F4EB823D);
+			sourceTree = "<group>";
+		};
+		B28B7AF69320201D1CF206EB = {
+			isa = PBXGroup;
+			children = (ADAA29927D18B35B83A4E2A4, 1FCEB8BD1DA67F10D81E0C95, B8A3CDC9D9873F6CA5CACB13, 33AA107AFA931C2CB3C606EA, F85C006F092F98F1EBBB508C, B3F540DDFF0A4B07BB0F6C5E, 6E68A7D5C1D1BA12CEE795A1, 07F35E96D7783BB5432BD881, DF16560D2DEBBC94D659E7A4, D72E1EEF872883E13413A971, 70213643F89BACEECA2F092F, F7331289F9C586E3D7AB6976, C1A6AB05E4A4312BA2A4A6D2, A07098B5D6149B48DFD488C4, D227731F4738AB0A78D206DF, 96F1CBA5E0D6D22A4446EE0D, CC56CC56B3BE9211EAE43BE8, C79DC779A8E74B2B94A337DD, D1C2AE56E263090B16D995D6, E101B0D7D56E795877B5535A, FBDC4F23F93125BBEEAE800C);
+			sourceTree = "<group>";
+		};
+		89E1FD6268CC0F221A2BE178 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SWIFT_VERSION = "5.0";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				TARGETED_DEVICE_FAMILY = 1;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				CLANG_ENABLE_MODULES = YES;
+				APP_TITLE = Matchday;
+				CODE_SIGN_STYLE = Automatic;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+		};
+		E6DE6C99132752C914FEF632 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SWIFT_VERSION = "5.0";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				TARGETED_DEVICE_FAMILY = 1;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				CLANG_ENABLE_MODULES = YES;
+				APP_TITLE = Matchday;
+				CODE_SIGN_STYLE = Automatic;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				ENABLE_TESTABILITY = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ONLY_ACTIVE_ARCH = NO;
+			};
+		};
+		A411248851BA55258DE27FCE = {
+			isa = XCConfigurationList;
+			buildConfigurations = (89E1FD6268CC0F221A2BE178, E6DE6C99132752C914FEF632);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2630;
+				BuildIndependentTargetsInParallel = YES;
+			};
+			buildConfigurationList = A411248851BA55258DE27FCE;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = B28B7AF69320201D1CF206EB;
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (15A7395FA0DC3FEF79CD0C9D, 267E5BEA968379793683FAF5, EE9946C4F4556DC83CB1169C, FC7919509F2F6516DACB9E80, 8A221DEB94A20C88507769F1, 895A53212D176FF847693F3A, 40C5FA67BA1BD8006499022F);
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}
